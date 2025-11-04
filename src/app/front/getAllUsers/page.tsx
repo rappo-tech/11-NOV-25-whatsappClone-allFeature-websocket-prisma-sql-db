@@ -16,6 +16,7 @@ export  default  function  GetAllUsers() {
 const [arr,setArr]=useState<ArrType[]>([])
 const [status,setStatus]=useState<string>('')
 const [userName,setUserName]=useState<string>('')
+const [srchUser,setSrchUser]=useState<string>('')
 const router=useRouter()
 
 //getAllUsers
@@ -30,14 +31,19 @@ setArr(response.data)
   }
 }
 
-//sendUserName+route to create postPage
-const  handleClick=()=>{
-router.push(`/front/createPost/${userName}`)
+//search post
+const handleClick=()=>{
+router.push(`/front/srchPost?userName=${srchUser}`)
 }
 
-//to view users allPOsts with imgUrl
+
 const  handleClick2=(userName:string)=>{
 router.push(`/front/${userName}`)
+}
+
+//create post
+const createPost=(userName:string)=>{
+router.push(`/front/createPost?userName=${userName}`)
 }
 
 
@@ -45,7 +51,13 @@ router.push(`/front/${userName}`)
 return(<div>
 <p>{userName}</p>
 
-
+<input
+type="text"
+placeholder="search here... "
+value={srchUser}
+onChange={(e)=>setSrchUser(e.target.value)}
+/>
+<button onClick={handleClick}>srch</button>
 
 <button onClick={getAllUsers} className="bg-red-600">get users </button>
 
@@ -55,7 +67,7 @@ arr.map((elemnt,index)=>{
 return <div key={index}>
 <button className="bg-blue-500" onClick={()=>setUserName(elemnt.userName)}>{elemnt.userName}</button>
 <button className="bg-teal-600" onClick={()=>handleClick2(elemnt.userName)}>veiw all his post</button>
-<button onClick={handleClick} className="bg-green-600">creeate Post </button>
+<button className='bg-red-700' onClick={()=>createPost(elemnt.userName)}>create post </button>
 <div>{
 elemnt.allPosts.map((elemnt2,index2)=>{
 return <div key={index2}>
