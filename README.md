@@ -16,4 +16,9 @@ dynamic url routing:-2,4,6,7,
 query srch params url routing:-3,5
 static fileName url routing:-1,8
 
-5-Nov-2025-industry-stndard-frontend-routing and data-transfer 
+
+relevent files:-
+1.front/getAllUsers/page.tsx
+2.front/[userName]/page.tsx/UIAllPosts.tsx
+3.front/[userName]/page.tsx/UIAllPOsts.tsx/[postName]/page.tsx/UIAllPosts.tsx
+4.front/srchPost/page.tsx

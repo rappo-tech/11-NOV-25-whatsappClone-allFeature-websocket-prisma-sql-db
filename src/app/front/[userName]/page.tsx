@@ -2,6 +2,7 @@ import UIAllPosts from "./UIAllPosts"
 import { AllPostsType } from "./UIAllPosts"
 
 
+
 export default async function  DataFetch({params}:{params:Promise<{userName:string}>}) {
 const {userName}=await params
 const response=await fetch(`http://localhost:3000/backend/getAllPosts`,{
