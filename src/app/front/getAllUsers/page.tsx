@@ -1,77 +1,75 @@
 'use client'
-import { useState } from "react"
+
+import { useCallback, useEffect, useState } from "react"
 import axios from "axios"
 import { useRouter } from "next/navigation"
 
 
-interface AllPostType{
-post:string
+export interface PostType{
+post:string,
 }
-interface  ArrType{
+export interface ArrType{
 userName:string, 
-allPosts:AllPostType[]
+allPosts:PostType[]
+
 }
 
-export  default  function  GetAllUsers() {
+export  default function GetAllUsers() {
 const [arr,setArr]=useState<ArrType[]>([])
 const [status,setStatus]=useState<string>('')
-const [userName,setUserName]=useState<string>('')
-const [srchUser,setSrchUser]=useState<string>('')
 const router=useRouter()
+const [srchUser,setSrchUser]=useState<string>('')
 
-//getAllUsers
-const getAllUsers=async()=>{
-  try{
+
+const  getArr=useCallback(async()=>{
+try{
 const response=await axios.get('/backend/getAllUsers')
 if(response.status===201){
 setArr(response.data)
 }
-  }catch{
-  setStatus('try catch error ')
-  }
+}catch{
+setStatus('try catch error')
 }
+},[])
 
-//search post
-const handleClick=()=>{
+
+useEffect(()=>{
+getArr()
+},[getArr])
+
+const searchUsers=()=>{
 router.push(`/front/srchPost?userName=${srchUser}`)
 }
 
-
-const  handleClick2=(userName:string)=>{
+const veiwUsers=(userName:string)=>{
 router.push(`/front/${userName}`)
 }
 
-//create post
-const createPost=(userName:string)=>{
-router.push(`/front/createPost?userName=${userName}`)
-}
 
 
 
-return(<div>
-<p>{userName}</p>
+return (<div>
+
 
 <input
 type="text"
-placeholder="search here... "
+placeholder="search user`s post .... "
 value={srchUser}
-onChange={(e)=>setSrchUser(e.target.value)}
+onChange={(e)=>setSrchUser(e.target.value)} 
 />
-<button onClick={handleClick}>srch</button>
+<button onClick={searchUsers} className="bg-red-500">srch users...</button>
 
-<button onClick={getAllUsers} className="bg-red-600">get users </button>
 
 
 <div>{
-arr.map((elemnt,index)=>{
+arr.map((element,index)=>{
 return <div key={index}>
-<button className="bg-blue-500" onClick={()=>setUserName(elemnt.userName)}>{elemnt.userName}</button>
-<button className="bg-teal-600" onClick={()=>handleClick2(elemnt.userName)}>veiw all his post</button>
-<button className='bg-red-700' onClick={()=>createPost(elemnt.userName)}>create post </button>
+<button className="bg-teal-300">{element.userName}</button>
+<button className="bg-purple-600"  onClick={()=>veiwUsers(element.userName)}>veiw this users all posts </button>
 <div>{
-elemnt.allPosts.map((elemnt2,index2)=>{
+element.allPosts.map((element2,index2)=>{
 return <div key={index2}>
-<button className="bg-yellow-600">{elemnt2.post}</button>
+<p className="bg-yellow-600">{element2.post}</p>
 </div>
 })  
 }</div>
@@ -79,8 +77,9 @@ return <div key={index2}>
 })
   }</div>
 
-<p>warning :{status}</p>
+
+<p>warning:- {status}</p>
+
 
 </div>)
 }
-

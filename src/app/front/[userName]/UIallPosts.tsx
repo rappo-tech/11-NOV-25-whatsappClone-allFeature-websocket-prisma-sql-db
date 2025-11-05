@@ -1,24 +1,26 @@
 'use client'
 import { useRouter } from "next/navigation"
-
-export  interface AllPostsType{
-post:string,
+export interface AllPostsType{
+post:string, 
 imgUrl:string
 }
-export default function UIAllPosts({userName,allPosts}:{userName:string,allPosts:AllPostsType[]}) {
+
+export default  function UIAllPosts({userName,allPosts}:{userName:string,allPosts:AllPostsType[]}) {
 const router=useRouter()
 return (<div>
-<p>{userName}</p>
+<p className="bg-red-700">{userName}</p>
 
 <div>{
 allPosts.map((elemnt,index)=>{
 return <div key={index}>
-<button className="bg-amber-600">{elemnt.post}</button>
-<button className="bg-amber-400">{elemnt.imgUrl}</button>
-<button onClick={()=>router.push(`/front/${userName}/singlePost/${elemnt.post}/`)}>veiw in details... </button>
+<button className="bg-yellow-300" 
+onClick={()=>router.push(`/front/${userName}/singlePost/${elemnt.post}`)}
+>{elemnt.post}</button>
+<p className="bg-green-800">{elemnt.imgUrl}</p>
 </div>
-}) 
-}</div>
+})
+    }</div>
+
 
 
 

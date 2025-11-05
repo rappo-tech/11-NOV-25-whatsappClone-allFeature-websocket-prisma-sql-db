@@ -1,14 +1,19 @@
- query search params url routing:- 
+apps url routing strcture flow  :- 
 
- same as dynamic url routing but its much easy no complex file strturce both have problem is both are gr8 doing2 work at 1 that is sedn the data and move to next page but problem is what if i want to sedn the whole array or object to next page thatswhere comes the next 3rd solution static fileName url routing and data saved in db in 1 page and data fetching in 2nd page
+1.static url ==>dynamic url===>query srch params url==>
+2.static url==>query srch params url==>dynamic url
 
-sedner:-router.push(`/front/createPost?userName=${userName}`)
+1.x/explore
+2.x/search?q=jacob%20singh&src=typed_query
+3.x/jacobSingh
 
-reciver:-import { useSearchParams } from "next/navigation" export default function CreatePost() { const searchParams=useSearchParams() const userName=searchParams.get('userName')
-}
+1.getAllUsers.tsx==>2.getOtherOnePost.tsx
+getAllUsers.tsx==>3.srchPost.tsx==>4.getOtherAllPosts.tsx==>getOtherOnePost.tsx
+getAllUsers.tsx==>5.createPost.tsx
+6.getOwnUserPosts.tsx===>7.editPost.tsx==>8.deletePost.tsx 
 
-releventFiles:-
-front/getAllUsers
-front/createUsers
-front/srchPost
-//4-Nov-2025-query-search-params-Url-routing-/createPost?user=xyz
+dynamic url routing:-2,4,6,7,
+query srch params url routing:-3,5
+static fileName url routing:-1,8
+
+5-Nov-2025-industry-stndard-frontend-routing and data-transfer 

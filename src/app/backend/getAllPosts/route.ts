@@ -5,6 +5,7 @@ console.log('allPosts request  came ')
     try{
 const body=await req.json()
 if(!body){
+console.log(`body never came ${body}`)
 return NextResponse.json('cant find body ',{status:404})
 }
 const {userName}=body 
