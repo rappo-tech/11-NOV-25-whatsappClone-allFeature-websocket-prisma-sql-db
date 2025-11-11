@@ -4,81 +4,72 @@ import { useCallback, useEffect, useState } from "react"
 import axios from "axios"
 import { useRouter } from "next/navigation"
 
-
-export interface PostType{
-post:string,
+export  interface AllPostsType{
+post:string, 
+imgUrl:string
 }
-export interface ArrType{
+
+
+export interface AllUsersType{
 userName:string, 
-allPosts:PostType[]
-
+allPosts:AllPostsType[]
 }
 
-export  default function GetAllUsers() {
-const [arr,setArr]=useState<ArrType[]>([])
+
+export default  function  GetAllUsers() {
+const [allUsersArr,setAllUsersArr]=useState<AllUsersType[]>([])
 const [status,setStatus]=useState<string>('')
+const [srchParams,setSrchParams]=useState<string>('')
 const router=useRouter()
-const [srchUser,setSrchUser]=useState<string>('')
 
 
-const  getArr=useCallback(async()=>{
+const getAllUsers=useCallback(async()=>{
 try{
 const response=await axios.get('/backend/getAllUsers')
 if(response.status===201){
-setArr(response.data)
+setAllUsersArr(response.data)
 }
 }catch{
-setStatus('try catch error')
+setStatus('try catch error ')
 }
 },[])
 
-
 useEffect(()=>{
-getArr()
-},[getArr])
+getAllUsers()
+},[getAllUsers])
 
-const searchUsers=()=>{
-router.push(`/front/srchPost?userName=${srchUser}`)
-}
-
-const veiwUsers=(userName:string)=>{
+const veiwAllPosts=(userName:string)=>{
 router.push(`/front/${userName}`)
 }
 
 
 
 
-return (<div>
 
+
+return (<div>
 
 <input
 type="text"
-placeholder="search user`s post .... "
-value={srchUser}
-onChange={(e)=>setSrchUser(e.target.value)} 
+placeholder="enter user srch names "
+value={srchParams}
+onChange={(e)=>setSrchParams(e.target.value)}
 />
-<button onClick={searchUsers} className="bg-red-500">srch users...</button>
+<button className="bg-green-500" onClick={()=>router.push(`/front/srchPost?userName=${srchParams}`)}>srch</button>
 
 
 
 <div>{
-arr.map((element,index)=>{
+allUsersArr.map((elemnt,index)=>{
 return <div key={index}>
-<button className="bg-teal-300">{element.userName}</button>
-<button className="bg-purple-600"  onClick={()=>veiwUsers(element.userName)}>veiw this users all posts </button>
-<div>{
-element.allPosts.map((element2,index2)=>{
-return <div key={index2}>
-<p className="bg-yellow-600">{element2.post}</p>
-</div>
-})  
-}</div>
+<button className="bg-green-600">{elemnt.userName}</button>
+<button className="bg-yellow-600" 
+onClick={()=>veiwAllPosts(elemnt.userName)} >veiw all posts of this user  </button>
 </div>
 })
   }</div>
-
-
 <p>warning:- {status}</p>
+
 
 
 </div>)

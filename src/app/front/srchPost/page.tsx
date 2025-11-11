@@ -1,46 +1,45 @@
 'use client'
 import { useSearchParams } from "next/navigation"
-import { useCallback, useEffect, useState } from "react"
+import { AllPostType } from "../[userName]/UIAllPosts"
 import axios from "axios"
-import { AllPostsType } from "../[userName]/UIAllPosts"
-
-export default function  SrchPost() {
-const searchParams=useSearchParams()
-const userName=searchParams.get('userName')
-const [arr,setArr]=useState<AllPostsType[]>([])
+import { useCallback, useEffect, useState } from "react"
+export  default  function SrchPost() {
+const srchParams=useSearchParams()
+const userName=srchParams.get('userName')
 const [status,setStatus]=useState<string>('')
+const [postArr,setPostArr]=useState<AllPostType[]>([])
 
 
-const srchUser=useCallback(async()=>{
+
+const getPosts=useCallback(async()=>{
 try{
-const response=await axios.post('/backend/getAllPosts',{userName},{headers:{'Content-Type':"application/json"}})
+const  response=await  axios.post('/backend/getAllPosts',{userName},{headers:{'Content-Type':"application/json"}})
 if(response.status===201){
-setArr(response.data)
+setPostArr(response.data)
 }
 }catch{
-setStatus('try catch error')
+setStatus(`try catch errror `)
 }
 },[userName])
 
+ 
 useEffect(()=>{
-srchUser()
-},[srchUser])
-
-
+getPosts()
+},[getPosts])
 
 return (<div>
-<p className="bg-green-600">{userName}</p>
 
 <div>{
-arr.map((element,index)=>{
+postArr.map((elemnt,index)=>{
 return <div key={index}>
-<p className="bg-violet-900">{element.imgUrl}</p>
-<p className="bg-violet-600"  >{element.post}</p>
+<p>{elemnt.post}</p>
+<p>{elemnt.imgUrl}</p>
 </div>
 })
     }</div>
 
-<p>warning:-{status}</p>
+<p>warning :-{status}</p>
+
 
 </div>)
 }

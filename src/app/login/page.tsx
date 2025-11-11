@@ -31,8 +31,8 @@ export default function HOME() {
 
 <p className="bg-sky-300 pb-2.5 pt-5" >this is LOGIN page </p>
 
-      <Link href={'/front/vdoCall2'}>
-        <button className="bg-pink-900 hover:bg-amber-50">go to vdo</button>
+      <Link href={'/front/createUser'}>
+        <button className="bg-pink-900 hover:bg-amber-50"> web socket page </button>
       </Link>
 
 
